@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirara &amp; Usman — Happy Anniversary ♡</title>
+  <meta name="description" content="Sebuah kenangan kecil penuh cinta untuk merayakan hari spesial kita, Kirara & Usman." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Ambient Sparkle & Heart Canvas -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Background Audio -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/audio/bg-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Welcome Envelope Gate (Guarantees smooth music playback on user interaction) -->
+  <div id="welcomeGate" class="welcome-gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-backdrop"></div>
+    <div class="gate-card">
+      <div class="envelope-illustration" aria-hidden="true">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter">
+          <span class="letter-mini-heart">♡</span>
+          <span class="letter-mini-lines"></span>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">♡</div>
+      </div>
+
+      <p class="gate-kicker">A Little Anniversary Gift</p>
+      <h1 id="gateTitle" class="gate-title">Untuk Kirara <span>&amp;</span> Usman</h1>
+      <p class="gate-subtitle">
+        Ada cerita kecil, foto-foto favorit kita, dan lagu spesial yang sudah aku siapkan buat kamu.
+      </p>
+
+      <button id="openStoryBtn" class="btn-primary gate-btn" type="button">
+        <span class="btn-icon" aria-hidden="true">♪</span>
+        <span>Buka Kenangan &amp; Putar Musik ♡</span>
+      </button>
+
+      <button id="openSilentBtn" class="gate-silent-btn" type="button">
+        Buka tanpa suara dulu
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-heart">♡</span>
+        <span>Kirara &amp; Usman</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#letter">Surat Cinta</a>
+        <a href="#gallery">Galeri Kita</a>
+        <a href="#reasons">Tentang Kamu</a>
+        <a href="#promises">Janji Kita</a>
+      </nav>
+      <button id="navHugBtn" class="nav-hug-btn" type="button" title="Kirim Love">
+        <span>♡</span>
+        <span id="navHugCount">100</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="pill-badge">
+            <span class="pulse-dot"></span>
+            <span>Happy Anniversary, My Favorite Person ♡</span>
+          </div>
+
+          <h1 class="hero-title">
+            Setiap Momen <br />
+            Bersamamu <em>Selalu</em> <br />
+            Jadi Favoritku.
+          </h1>
+
+          <p class="hero-desc">
+            Dari obrolan random tengah malam, foto-foto photobooth yang gemas, sampai semua petualangan kecil kita—terima kasih sudah selalu jadi rumah paling nyaman buat aku.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#letter" class="btn-primary">
+              <span>Baca Surat Buat Kamu</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button id="sendLoveBtn" class="btn-secondary" type="button">
+              <span aria-hidden="true">💗</span>
+              <span>Kirim Peluk (<span id="loveCount">100</span>)</span>
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value">∞</span>
+              <span class="stat-label">Alasan Sayang Kamu</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value">24/7</span>
+              <span class="stat-label">Kangen &amp; Kepikiran</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Milik Kita Berdua</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="polaroid-stack">
+            <figure class="polaroid polaroid-back">
+              <img src="assets/images/observatory.jpeg" alt="Kirara dan Usman di Observatory saat senja" loading="eager" />
+              <figcaption>City lights &amp; us ♡</figcaption>
+            </figure>
+            <figure class="polaroid polaroid-front">
+              <div class="washi-tape" aria-hidden="true"></div>
+              <img src="assets/images/photobooth-kirara-ziggy.jpeg" alt="Photobooth lucu Kirara dan Usman" loading="eager" />
+              <figcaption>Kirara ♡ + Usman ♡ — my favorite person</figcaption>
+            </figure>
+            <div class="floating-sticker sticker-1" aria-hidden="true">nya~! ♡</div>
+            <div class="floating-sticker sticker-2" aria-hidden="true">you &amp; me</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section id="letter" class="section letter-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">For You</span>
+          <h2 class="section-title">Sepucuk Surat Kecil</h2>
+        </div>
+
+        <article class="letter-paper reveal">
+          <div class="letter-stamp" aria-hidden="true">♡</div>
+          <p class="letter-salutation">Hai, Sayangku Kirara,</p>
+
+          <div class="letter-body">
+            <p>
+              Selamat hari jadi buat kita berdua! Rasanya waktu berjalan cepat banget kalau lagi bareng kamu—tahu-tahu sudah sejauh ini kita jalan bareng, ketawa bareng, dan saling nemenin di hari-hari yang capek maupun yang seru.
+            </p>
+            <p>
+              Aku suka banget setiap hal kecil tentang kamu: cara kamu senyum, gaya gemas kamu pas foto bareng, sampai energi kamu yang selalu bikin hari-hari aku terasa jauh lebih hidup. Kamu bukan cuma pasangan, tapi juga partner seru-seruan dan tempat paling aman buat aku pulang.
+            </p>
+            <p>
+              Semoga ke depannya kita masih punya ribuan foto baru, ribuan tawa baru, dan ribuan kenangan manis lainnya. Terima kasih sudah memilih untuk tetap di sini bareng aku.
+            </p>
+          </div>
+
+          <div class="letter-signoff">
+            <span>Selalu sayang kamu,</span>
+            <strong class="signature">Usman ♡</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Our Memories</span>
+          <h2 class="section-title">Galeri &amp; Photobooth Kita</h2>
+          <p class="section-subtitle">Klik foto mana aja buat lihat versi penuhnya ya ♡</p>
+        </div>
+
+        <!-- Featured Polaroids -->
+        <div class="gallery-grid reveal">
+          <button class="gallery-card" type="button" data-index="0">
+            <div class="gallery-img-wrap">
+              <img src="assets/images/photobooth-kirara-ziggy.jpeg" alt="Kirara dan Usman 4-grid photobooth" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <span class="caption-note">Kirara ♡ + Usman ♡</span>
+              <span class="caption-sub">Photobooth paling gemas</span>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-index="1">
+            <div class="gallery-img-wrap">
+              <img src="assets/images/observatory.jpeg" alt="Selfie di Observatory saat senja" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <span class="caption-note">Twilight Observatory</span>
+              <span class="caption-sub">Lampu kota &amp; kita berdua</span>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-index="2">
+            <div class="gallery-img-wrap">
+              <img src="assets/images/vinewood.jpeg" alt="Sunset di bukit Vinewood" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <span class="caption-note">Golden Hour Drive</span>
+              <span class="caption-sub">Roadtrip sore penuh tawa</span>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-index="3">
+            <div class="gallery-img-wrap">
+              <img src="assets/images/yacht.jpeg" alt="Sunset di atas yacht" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <span class="caption-note">Sunset on the Deck</span>
+              <span class="caption-sub">Angin laut &amp; senyum kamu</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Photobooth Strips -->
+        <div class="strips-header reveal">
+          <h3>Photobooth Strips Koleksi Kita</h3>
+          <p>Empat strip kenangan dari berbagai suasana &amp; musim bareng kamu</p>
+        </div>
+
+        <div class="strips-grid reveal">
+          <button class="strip-card" type="button" data-index="4">
+            <div class="strip-img-wrap">
+              <img src="assets/images/photobooth-classic.jpeg" alt="Photobooth strip klasik Kirara dan Usman" loading="lazy" />
+            </div>
+            <span class="strip-label">Classic Studio Strip ♡</span>
+          </button>
+
+          <button class="strip-card" type="button" data-index="5">
+            <div class="strip-img-wrap">
+              <img src="assets/images/photobooth-dark.jpeg" alt="Photobooth strip you and me dengan frame merah" loading="lazy" />
+            </div>
+            <span class="strip-label">You &amp; Me Frame 🎀</span>
+          </button>
+
+          <button class="strip-card" type="button" data-index="6">
+            <div class="strip-img-wrap">
+              <img src="assets/images/strip-adventures.jpeg" alt="Photobooth strip pantai, gunung, karnaval, dan halloween" loading="lazy" />
+            </div>
+            <span class="strip-label">Our Little Adventures ✨</span>
+          </button>
+
+          <button class="strip-card" type="button" data-index="7">
+            <div class="strip-img-wrap">
+              <img src="assets/images/strip-seasons.jpeg" alt="Photobooth strip salju, arcade, gurun, dan rooftop malam" loading="lazy" />
+            </div>
+            <span class="strip-label">Every Season With You ❄️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reasons I Love You (Interactive Flip Cards) -->
+    <section id="reasons" class="section reasons-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Little Things</span>
+          <h2 class="section-title">Kenapa Aku Sayang Kamu</h2>
+          <p class="section-subtitle">Tap atau klik kartunya buat lihat isinya ♡</p>
+        </div>
+
+        <div class="flip-grid reveal">
+          <button class="flip-card" type="button" aria-pressed="false">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span class="flip-num">01</span>
+                <span class="flip-emoji">🐾</span>
+                <h3>Senyum &amp; Gaya Gemasmu</h3>
+                <span class="flip-hint">Tap untuk buka</span>
+              </div>
+              <div class="flip-back">
+                <p>Setiap kali kamu pose peace sign, wink, atau senyum kecil—rasanya semua capek aku langsung hilang seketika.</p>
+              </div>
+            </div>
+          </button>
+
+          <button class="flip-card" type="button" aria-pressed="false">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span class="flip-num">02</span>
+                <span class="flip-emoji">🎧</span>
+                <h3>Nyaman Jadi Diri Sendiri</h3>
+                <span class="flip-hint">Tap untuk buka</span>
+              </div>
+              <div class="flip-back">
+                <p>Bareng kamu aku nggak pernah perlu jaim. Ngobrol hal serius sampai becanda receh selalu kerasa pas.</p>
+              </div>
+            </div>
+          </button>
+
+          <button class="flip-card" type="button" aria-pressed="false">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span class="flip-num">03</span>
+                <span class="flip-emoji">🌙</span>
+                <h3>Partner Petualangan</h3>
+                <span class="flip-hint">Tap untuk buka</span>
+              </div>
+              <div class="flip-back">
+                <p>Mau itu ke arcade, pantai, lihat lampu kota malam-malam, atau cuma santai—semuanya seru kalau sama kamu.</p>
+              </div>
+            </div>
+          </button>
+
+          <button class="flip-card" type="button" aria-pressed="false">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span class="flip-num">04</span>
+                <span class="flip-emoji">💗</span>
+                <h3>Cara Kamu Peduli</h3>
+                <span class="flip-hint">Tap untuk buka</span>
+              </div>
+              <div class="flip-back">
+                <p>Perhatian-perhatian kecil kamu yang kadang kelihatan sederhana, justru itu yang paling bikin aku merasa disayang.</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promises / Future Bucket List -->
+    <section id="promises" class="section promises-section">
+      <div class="container">
+        <div class="promises-box reveal">
+          <div class="promises-header">
+            <span class="section-kicker">Next Chapter</span>
+            <h2 class="section-title">Wishlist &amp; Janji Kecil Kita</h2>
+            <p>Klik daftar di bawah buat centang bareng-bareng nanti ♡</p>
+          </div>
+
+          <ul class="promise-list" id="promiseList">
+            <li>
+              <button class="promise-item" type="button" data-id="p2">
+                <span class="promise-check" aria-hidden="true">♡</span>
+                <span class="promise-text">Ke Gunung Monchiliat lagi bareng kamu</span>
+              </button>
+            </li>
+            <li>
+              <button class="promise-item" type="button" data-id="p5">
+                <span class="promise-check" aria-hidden="true">♡</span>
+                <span class="promise-text">Keliling kota malam-malam lihat city lights berdua</span>
+              </button>
+            </li>
+            <li>
+              <button class="promise-item" type="button" data-id="p6">
+                <span class="promise-check" aria-hidden="true">♡</span>
+                <span class="promise-text">Santai di pantai atau naik yacht lagi pas golden hour</span>
+              </button>
+            </li>
+            <li>
+              <button class="promise-item" type="button" data-id="p7">
+                <span class="promise-check" aria-hidden="true">♡</span>
+                <span class="promise-text">Roadtrip sore ke tempat-tempat seru baru bareng kamu</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-names">Kirara &amp; Usman</p>
+      <p class="footer-note">Dibuat dengan penuh cinta ♡ — Happy Anniversary!</p>
+    </div>
+  </footer>
+
+  <!-- Floating Music Player -->
+  <aside class="music-player" id="musicPlayer" aria-label="Pemutar Musik Latar">
+    <div class="vinyl-disc" id="vinylDisc" aria-hidden="true">
+      <div class="vinyl-center">♡</div>
+    </div>
+    <div class="track-info">
+      <span class="track-title">I Lay My Love on You</span>
+      <span class="track-artist">Westlife • Soundtrack Kita</span>
+    </div>
+    <div class="eq-bars" id="eqBars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <button id="playPauseBtn" class="player-btn" type="button" aria-label="Putar atau jeda musik">
+      ▶
+    </button>
+    <button id="muteBtn" class="player-btn player-btn-muted" type="button" aria-label="Bisukan atau nyalakan suara">
+      🔊
+    </button>
+  </aside>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Penampil foto" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Tutup">&times;</button>
+    <button id="lightboxPrev" class="lightbox-nav lightbox-prev" type="button" aria-label="Foto sebelumnya">‹</button>
+    <figure class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button id="lightboxNext" class="lightbox-nav lightbox-next" type="button" aria-label="Foto berikutnya">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
